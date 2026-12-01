@@ -11,7 +11,7 @@ Full LinkedIn profiles as clean JSON, in the **same field names the biggest Link
 and lead lists**: website, domain, industry, size, employees on LinkedIn, headquarters, founding year, specialties and
 description.
 
-- **No cookie, no account needed.** Paste profile URLs or usernames and run.
+- **No login or cookies needed from you.** Paste profile URLs or usernames and run.
 - **Bring your own `li_at` (optional)** to read as you: every position (no 10-job cut), open to work, hiring, verified,
   featured.
 - **Inputs from other Actors work unchanged:** `profileUrls`, `urls`, `publicIdentifiers`, `profileIds`, `queries`,
