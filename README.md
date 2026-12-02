@@ -20,14 +20,14 @@ description.
 
 ## Three ways to read, chosen for you
 
-| | **Public page** (default) | **Your li_at** | **Our account** |
+| | **Public page** (default) | **Your li_at** | **Managed read** |
 |---|---|---|---|
 | What you give | Profile URLs or usernames | Profile URLs + your `li_at` cookie | Profile URLs (mode auto) |
 | What you get | Everything LinkedIn shows without login (see below) + current company | Everything you see when logged in, every position | Everything a member sees |
 | Price | **$0.0036 per profile** | **$0.0025 per profile** | **$0.008 per profile** |
-| Speed | 3-6 s for up to 10 profiles | 8-20 s between profiles (you choose), to protect your account | One at a time, when our account is available |
+| Speed | 3-6 s for up to 10 profiles | 8-20 s between profiles (you choose), to protect your account | One at a time, when the managed read is available |
 
-With *How to read* on **Auto**, profiles go to our account when it is available and to the public page otherwise. Each
+With *How to read* on **Auto**, profiles go to the managed read when it is available and to the public page otherwise. Each
 row says which one read it in `source` (`public`, `own_cookie` or `our_account`).
 
 ### What LinkedIn hides from visitors who are not logged in
@@ -49,9 +49,6 @@ and checks each one on the company's mail server, stopping before any message is
   `unverified` (a mail server we cannot check, or no check possible right now) or `no_company_domain`. The most likely
   address comes in `emailGuess`, free and marked unverified.
 - You pay the e-mail event only for confirmed e-mails. `isEmailRequired` returns profiles without one as `no_email`, charged as a profile (no e-mail charge).
-- Legal basis (Brazil): the LGPD waives consent for data made manifestly public by the person (Law 13.709/2018, art. 7,
-  § 4), and the use must respect the purpose, good faith and public interest of that disclosure (art. 7, § 3). Use it
-  for B2B contact consistent with the person's public professional profile, and honor removal requests.
 
 ## Job-change monitor (optional)
 
@@ -124,7 +121,7 @@ Schedule it weekly to catch people who changed jobs. Monitors not run for 180 da
 }
 ```
 
-`id` and `entityId` (LinkedIn's `ACoAA...` id) come only when the profile is read logged in (your `li_at` or our account);
+`id` and `entityId` (LinkedIn's `ACoAA...` id) come only when the profile is read logged in (your `li_at` or the managed read);
 from the public page you get `memberId` and `urn` instead.
 
 Statuses: `ok`, `unchanged` and `no_email` (charged), `not_found` (does not exist or is shown only to members), `invalid_url`, `needs_login` (a
