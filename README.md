@@ -18,17 +18,17 @@ description.
   `profiles` and `username` are all accepted.
 - **You pay only for profiles read and delivered** (`status` `ok`, `unchanged` or `no_email`). Not found, private, invalid or refused profiles are free.
 
-## Three ways to read, chosen for you
+## Two ways to read
 
-| | **Public page** (default) | **Your li_at** | **Managed read** |
-|---|---|---|---|
-| What you give | Profile URLs or usernames | Profile URLs + your `li_at` cookie | Profile URLs (mode auto) |
-| What you get | Everything LinkedIn shows without login (see below) + current company | Everything you see when logged in, every position | Everything a member sees |
-| Price | **$0.0036 per profile** | **$0.0025 per profile** | **$0.008 per profile** |
-| Speed | 3-6 s for up to 10 profiles | 8-20 s between profiles (you choose), to protect your account | One at a time, when the managed read is available |
+| | **Public page** (default) | **Your li_at** |
+|---|---|---|
+| What you give | Profile URLs or usernames | Profile URLs + your `li_at` cookie |
+| What you get | Everything on LinkedIn's public page (see below) + current company | Everything you see when logged in, every position |
+| Price | **$0.0036 per profile** | **$0.0025 per profile** |
+| Speed | 3-6 s for up to 10 profiles | 8-20 s between profiles (you choose), to protect your account |
 
-With *How to read* on **Auto**, profiles go to the managed read when it is available and to the public page otherwise. Each
-row says which one read it in `source` (`public`, `own_cookie` or `our_account`).
+With *How to read* on **Auto**, your `li_at` is used when you fill it, and the public page otherwise. Each row says which
+one read it in `source` (`public` or `own_cookie`).
 
 ### What LinkedIn hides from visitors who are not logged in
 
@@ -79,7 +79,7 @@ Schedule it weekly to catch people who changed jobs. Monitors not run for 180 da
 | `onlyChanged`, `stateKey` | Job-change monitor (see above) |
 | `findEmail` (also `includeEmail`), `isEmailRequired` | Work e-mail by name pattern, checked on the company mail server (see above) |
 | `liAt`, `userAgent` | Optional: your session cookie and your browser's user agent. Used for this run only, never stored |
-| `proxyUrl` | Optional, with `liAt`: a proxy in the country you use LinkedIn from. Without it, your session goes through one fixed Brazilian mobile exit for the whole run, never a shared data-center IP; if that exit is down, the run stops before reading and you are not charged |
+| `proxyUrl` | Optional, with `liAt`: a proxy in the country you use LinkedIn from. Without it, your session goes through one fixed exit of ours for the whole run, never a shared data-center IP; if that exit is down, the run stops before reading and you are not charged |
 
 ### Using your own `li_at`
 
@@ -91,42 +91,46 @@ Schedule it weekly to catch people who changed jobs. Monitors not run for 180 da
    stops and the rest is returned as `not_processed`, free, to protect your account.
 4. If LinkedIn does not accept the cookie, every profile comes back `session_expired` and nothing is charged.
 
-## Output (one row per profile)
+## Output (one row per profile; illustrative values)
 
 ```json
 {
-  "publicIdentifier": "maria-exemplo",
-  "linkedinUrl": "https://www.linkedin.com/in/maria-exemplo",
-  "firstName": "Camila", "lastName": "Farani", "fullName": "Maria Exemplo",
+  "publicIdentifier": "jane-example",
+  "linkedinUrl": "https://www.linkedin.com/in/jane-example",
+  "firstName": "Jane", "lastName": "Example", "fullName": "Jane Example",
   "headline": "...", "about": "...", "photo": "https://media.licdn.com/...",
-  "location": {"linkedinText": "São Paulo, São Paulo, Brazil", "countryCode": "BR", "city": "São Paulo"},
-  "followerCount": 911938, "connectionsCount": 500,
-  "currentPosition": {"title": "...", "company": "FEN Educação"},
+  "location": {"linkedinText": "Austin, Texas, United States", "countryCode": "US", "city": "Austin"},
+  "followerCount": 12480, "connectionsCount": 500,
+  "currentPosition": {"title": "...", "company": "Example Learning"},
   "experience": [{"title": "...", "company": "...", "startDate": "...", "endDate": "Present"}],
   "education": [...], "skills": [...], "certifications": [...], "languages": [...],
   "receivedRecommendations": [...], "honorsAndAwards": [...], "patents": [], "moreProfiles": [...],
   "recentPosts": [{"url": "...", "postedAt": "2026-11-22T02:51:34Z", "reactions": 120}],
-  "current_company_name": "FEN Educação",
-  "current_company_website": "http://www.faraniescola.com.br",
-  "current_company_domain": "faraniescola.com.br",
+  "current_company_name": "Example Learning",
+  "current_company_website": "https://www.example.com",
+  "current_company_domain": "example.com",
   "current_company_industry": "Education Administration Programs",
   "current_company_size": "11-50 employees",
   "current_company_employee_count": 23,
-  "current_company_headquarters": "Rio de Janeiro, Rio de Janeiro",
+  "current_company_headquarters": "Austin, Texas",
   "current_company_founded": 2024,
-  "memberId": "57950287", "urn": "urn:li:member:57950287",
-  "query": {"publicIdentifier": "maria-exemplo", "profileId": null},
+  "memberId": "12345678", "urn": "urn:li:member:12345678",
+  "query": {"publicIdentifier": "jane-example", "profileId": null},
   "source": "public", "status": "ok", "success": true,
   "notAvailableWithoutLogin": ["openToWork", "hiring", "verified", "registeredAt", "featured", "premium", "positionsHiddenByOwner"]
 }
 ```
 
-`id` and `entityId` (LinkedIn's `ACoAA...` id) come only when the profile is read logged in (your `li_at` or the managed read);
+`id` and `entityId` (LinkedIn's `ACoAA...` id) come only when the profile is read logged in (your `li_at`);
 from the public page you get `memberId` and `urn` instead.
 
 Statuses: `ok`, `unchanged` and `no_email` (charged), `not_found` (does not exist or is shown only to members), `invalid_url`, `needs_login` (a
-profile id without `li_at`), `session_expired`, `rate_limited`, `not_processed`, `our_account_unavailable`, `error`
+profile id without `li_at`), `session_expired`, `rate_limited`, `not_processed`, `error`
 (all free).
+
+## Support, feedback and requests
+
+Questions, bug reports, complaints, feature requests, or an idea for a new tool? Email us at **support@trawlyard.com**, in any language. We read our inbox every day and answer every message. Suggestions and feedback of every kind are welcome: tell us what you need and we will look into it.
 
 ## Call it by API
 
@@ -152,10 +156,6 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
 ```bash
 claude mcp add linkedin-full-profile "https://mcp.apify.com?tools=pomlabs/linkedin-full-profile" -t http
 ```
-
-## Support, feedback and requests
-
-Questions, bug reports, complaints, feature requests, or an idea for a new tool? Email us at **support@trawlyard.com**, in any language. We read our inbox every day and answer every message. Suggestions and feedback of every kind are welcome: tell us what you need and we will look into it.
 
 ## More Actors by Trawlyard
 
